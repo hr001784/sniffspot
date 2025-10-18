@@ -1,0 +1,34 @@
+[
+  {
+    "id": "BK_1754322853898",
+    "userId": "1754322807732",
+    "userEmail": null,
+    "spotName": "Hilltop Haven",
+    "date": "2025-08-05",
+    "startTime": "22:23",
+    "endTime": "23:23",
+    "dogCount": "2",
+    "specialRequests": "",
+    "amount": 30,
+    "hours": 1,
+    "paymentMethod": "paypal",
+    "transactionId": "TXN_KD5IMFJC0",
+    "createdAt": "2025-08-04T15:54:13.898Z"
+  },
+  {
+    "id": "BK_1754366976969",
+    "userId": "1754322807732",
+    "userEmail": null,
+    "spotName": "Hilltop Haven",
+    "date": "2025-08-06",
+    "startTime": "10:39",
+    "endTime": "11:39",
+    "dogCount": "2",
+    "specialRequests": "",
+    "amount": 30,
+    "hours": 1,
+    "paymentMethod": "paypal",
+    "transactionId": "TXN_H9ZZ57KEG",
+    "createdAt": "2025-08-05T04:09:36.970Z"
+  }
+]

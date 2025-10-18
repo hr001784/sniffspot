@@ -1,0 +1,13 @@
+[
+  {
+    "id": "1754322807732",
+    "firstName": "Harsha",
+    "lastName": "reddy",
+    "email": "hr001784@gmail.com",
+    "phone": "07013276091",
+    "userType": "dog-owner",
+    "password": "harsha",
+    "createdAt": "2025-08-04T15:53:27.732Z",
+    "bookings": []
+  }
+]

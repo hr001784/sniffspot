@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign Up - Sniffspot</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/purecss@3.0.0/build/pure-min.css" integrity="sha384-X38yfunGUhNzHpBaEBsWLO+A0HDYOQi8ufWDkZ0k9e0eXz/tH3II7uKZ9msv++Ls" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/purecss@3.0.0/build/grids-responsive-min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        line-height: 1.6;
+        color: #333;
+        background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+        min-height: 100vh;
+        margin: 0;
+        padding: 0;
+      }
+      .header {
+        background: white;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        padding: 1rem 0;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+      }
+      .logo {
+        color: #28a745;
+        font-size: 1.8rem;
+        font-weight: bold;
+        text-decoration: none;
+      }
+      .nav-link {
+        color: #666;
+        text-decoration: none;
+        margin-left: 2rem;
+        transition: color 0.3s;
+      }
+      .nav-link:hover {
+        color: #28a745;
+      }
+      .signup-container {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: calc(100vh - 80px);
+        padding: 2rem;
+      }
+      .signup-card {
+        background: white;
+        padding: 3rem;
+        border-radius: 20px;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        width: 100%;
+        max-width: 500px;
+        text-align: center;
+      }
+      .signup-header {
+        margin-bottom: 2rem;
+      }
+      .signup-header h1 {
+        color: #28a745;
+        font-size: 2rem;
+        margin-bottom: 0.5rem;
+      }
+      .signup-header p {
+        color: #666;
+        font-size: 1rem;
+      }
+      .form-group {
+        margin-bottom: 1.5rem;
+        text-align: left;
+      }
+      .form-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        color: #333;
+        font-weight: 600;
+      }
+      .form-group input, .form-group select {
+        width: 100%;
+        padding: 1rem;
+        border: 2px solid #e9ecef;
+        border-radius: 10px;
+        font-size: 1rem;
+        transition: border-color 0.3s;
+        box-sizing: border-box;
+      }
+      .form-group input:focus, .form-group select:focus {
+        outline: none;
+        border-color: #28a745;
+        box-shadow: 0 0 0 3px rgba(40, 167, 69, 0.1);
+      }
+      .input-icon {
+        position: relative;
+      }
+      .input-icon i {
+        position: absolute;
+        left: 1rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #666;
+      }
+      .input-icon input {
+        padding-left: 3rem;
+      }
+      .name-row {
+        display: flex;
+        gap: 1rem;
+      }
+      .name-row .form-group {
+        flex: 1;
+      }
+      .btn-signup {
+        background: #28a745;
+        color: white;
+        padding: 1rem 2rem;
+        border: none;
+        border-radius: 10px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        width: 100%;
+        transition: all 0.3s;
+        margin-bottom: 1rem;
+      }
+      .btn-signup:hover {
+        background: #218838;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(40, 167, 69, 0.3);
+      }
+      .divider {
+        margin: 2rem 0;
+        text-align: center;
+        position: relative;
+      }
+      .divider::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: #e9ecef;
+      }
+      .divider span {
+        background: white;
+        padding: 0 1rem;
+        color: #666;
+        font-size: 0.9rem;
+      }
+      .social-buttons {
+        display: flex;
+        gap: 1rem;
+        margin-bottom: 2rem;
+      }
+      .btn-social {
+        flex: 1;
+        padding: 0.8rem;
+        border: 2px solid #e9ecef;
+        border-radius: 10px;
+        background: white;
+        color: #333;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+      }
+      .btn-social:hover {
+        border-color: #28a745;
+        transform: translateY(-2px);
+      }
+      .signin-link {
+        margin-top: 2rem;
+        padding-top: 2rem;
+        border-top: 1px solid #e9ecef;
+        color: #666;
+      }
+      .signin-link a {
+        color: #28a745;
+        text-decoration: none;
+        font-weight: 600;
+      }
+      .signin-link a:hover {
+        color: #218838;
+      }
+      .error-message {
+        background: #f8d7da;
+        color: #721c24;
+        padding: 1rem;
+        border-radius: 10px;
+        margin-bottom: 1rem;
+        border: 1px solid #f5c6cb;
+      }
+      .success-message {
+        background: #d4edda;
+        color: #155724;
+        padding: 1rem;
+        border-radius: 10px;
+        margin-bottom: 1rem;
+        border: 1px solid #c3e6cb;
+      }
+      .terms {
+        font-size: 0.9rem;
+        color: #666;
+        margin-bottom: 1.5rem;
+      }
+      .terms a {
+        color: #28a745;
+        text-decoration: none;
+      }
+      .terms a:hover {
+        color: #218838;
+      }
+      @media (max-width: 768px) {
+        .name-row {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="header">
+      <div class="pure-g">
+        <div class="pure-u-1 pure-u-md-1-2">
+          <a href="/" class="logo"><i class="fas fa-paw"></i> Sniffspot</a>
+        </div>
+        <div class="pure-u-1 pure-u-md-1-2" style="text-align: right;">
+          <nav>
+            <a href="/" class="nav-link"><i class="fas fa-home"></i> Home</a>
+            <a href="/signin" class="nav-link"><i class="fas fa-sign-in-alt"></i> Sign In</a>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <!-- Sign Up Form -->
+    <div class="signup-container">
+      <div class="signup-card">
+        <div class="signup-header">
+          <h1><i class="fas fa-user-plus"></i> Create Your Sniffspot Account</h1>
+          <p>Sign up to discover and book private dog parks near you.</p>
+        </div>
+
+        <% if (typeof error !== 'undefined' && error) { %>
+          <div class="error-message">
+            <i class="fas fa-exclamation-circle"></i> <%= error %>
+          </div>
+        <% } %>
+
+        <% if (typeof success !== 'undefined' && success) { %>
+          <div class="success-message">
+            <i class="fas fa-check-circle"></i> <%= success %>
+          </div>
+        <% } %>
+
+        <form action="/signup" method="POST">
+          <div class="name-row">
+            <div class="form-group">
+              <label for="firstName">First Name</label>
+              <div class="input-icon">
+                <i class="fas fa-user"></i>
+                <input type="text" id="firstName" name="firstName" placeholder="First name" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="lastName">Last Name</label>
+              <div class="input-icon">
+                <i class="fas fa-user"></i>
+                <input type="text" id="lastName" name="lastName" placeholder="Last name" required>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <div class="input-icon">
+              <i class="fas fa-envelope"></i>
+              <input type="email" id="email" name="email" placeholder="Enter your email" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <div class="input-icon">
+              <i class="fas fa-phone"></i>
+              <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="userType">I am a...</label>
+            <select id="userType" name="userType" required>
+              <option value="">Select your role</option>
+              <option value="dog-owner">Dog Owner</option>
+              <option value="host">Park Host</option>
+              <option value="both">Both</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password</label>
+            <div class="input-icon">
+              <i class="fas fa-lock"></i>
+              <input type="password" id="password" name="password" placeholder="Create a password" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="confirmPassword">Confirm Password</label>
+            <div class="input-icon">
+              <i class="fas fa-lock"></i>
+              <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm your password" required>
+            </div>
+          </div>
+
+          <div class="terms">
+            By signing up, you agree to our 
+            <a href="/terms">Terms of Service</a> and 
+            <a href="/privacy">Privacy Policy</a>
+          </div>
+
+          <button type="submit" class="btn-signup">
+            <i class="fas fa-user-plus"></i> Sign Up
+          </button>
+        </form>
+
+        <div class="divider">
+          <span>or sign up with</span>
+        </div>
+
+        <div class="social-buttons">
+          <a href="#" class="btn-social">
+            <i class="fab fa-google"></i>
+            Google
+          </a>
+          <a href="#" class="btn-social">
+            <i class="fab fa-facebook-f"></i>
+            Facebook
+          </a>
+        </div>
+
+        <div class="signin-link">
+          Already have an account? <a href="/signin">Sign in</a>
+        </div>
+      </div>
+    </div>
+  </body>
+</html> 

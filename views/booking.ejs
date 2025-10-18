@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Book <%= spot.name %> - Sniffspot</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/purecss@3.0.0/build/pure-min.css" integrity="sha384-X38yfunGUhNzHpBaEBsWLO+A0HDYOQi8ufWDkZ0k9e0eXz/tH3II7uKZ9msv++Ls" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/purecss@3.0.0/build/grids-responsive-min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        line-height: 1.6;
+        color: #333;
+        background-color: #f8f9fa;
+      }
+      .header {
+        background: white;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        padding: 0;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+      }
+      .header-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 2rem;
+      }
+      .header-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem 0;
+      }
+      .logo {
+        color: #28a745;
+        font-size: 1.8rem;
+        font-weight: bold;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      .nav-menu {
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      .nav-link {
+        color: #666;
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.3s;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.5rem 0;
+      }
+      .nav-link:hover {
+        color: #28a745;
+      }
+      .auth-buttons {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-left: 2rem;
+      }
+      .btn-signin {
+        color: #28a745;
+        text-decoration: none;
+        font-weight: 600;
+        transition: color 0.3s;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.5rem 0;
+      }
+      .btn-signin:hover {
+        color: #218838;
+      }
+      .btn-signup {
+        background: #28a745;
+        color: white;
+        padding: 0.6rem 1.5rem;
+        border-radius: 6px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      .btn-signup:hover {
+        background: #218838;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(40, 167, 69, 0.2);
+      }
+      .mobile-menu-toggle {
+        display: none;
+        background: none;
+        border: none;
+        font-size: 1.5rem;
+        color: #666;
+        cursor: pointer;
+        padding: 0.5rem;
+      }
+      .mobile-menu-toggle:hover {
+        color: #28a745;
+      }
+      .booking-container {
+        max-width: 1000px;
+        margin: 2rem auto;
+        padding: 0 2rem;
+      }
+      .booking-header {
+        background: white;
+        padding: 2rem;
+        border-radius: 15px;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        margin-bottom: 2rem;
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+      }
+      .spot-image {
+        width: 120px;
+        height: 120px;
+        border-radius: 10px;
+        object-fit: cover;
+      }
+      .spot-info h1 {
+        color: #28a745;
+        margin: 0 0 0.5rem 0;
+        font-size: 1.8rem;
+      }
+      .spot-info p {
+        color: #666;
+        margin: 0 0 0.5rem 0;
+      }
+      .spot-features {
+        display: flex;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+      }
+      .feature-tag {
+        background: #e9ecef;
+        color: #666;
+        padding: 0.3rem 0.8rem;
+        border-radius: 20px;
+        font-size: 0.9rem;
+      }
+      .booking-form {
+        background: white;
+        padding: 2rem;
+        border-radius: 15px;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        margin-bottom: 2rem;
+      }
+      .form-group {
+        margin-bottom: 1.5rem;
+      }
+      .form-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+        color: #333;
+      }
+      .form-control {
+        width: 100%;
+        padding: 0.8rem;
+        border: 2px solid #e9ecef;
+        border-radius: 8px;
+        font-size: 1rem;
+        transition: border-color 0.3s;
+      }
+      .form-control:focus {
+        outline: none;
+        border-color: #28a745;
+      }
+      .date-time-group {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+      }
+      .payment-methods {
+        background: white;
+        padding: 2rem;
+        border-radius: 15px;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        margin-bottom: 2rem;
+      }
+      .payment-method {
+        border: 2px solid #e9ecef;
+        border-radius: 10px;
+        padding: 1.5rem;
+        margin-bottom: 1rem;
+        cursor: pointer;
+        transition: all 0.3s;
+        position: relative;
+      }
+      .payment-method:hover {
+        border-color: #28a745;
+        background: #f8f9fa;
+      }
+      .payment-method.selected {
+        border-color: #28a745;
+        background: #f8f9fa;
+      }
+      .payment-method input[type="radio"] {
+        position: absolute;
+        opacity: 0;
+      }
+      .payment-method-header {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 1rem;
+      }
+      .payment-icon {
+        width: 40px;
+        height: 25px;
+        object-fit: contain;
+      }
+      .payment-title {
+        font-weight: 600;
+        font-size: 1.1rem;
+      }
+      .payment-description {
+        color: #666;
+        font-size: 0.9rem;
+      }
+      .card-inputs {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr;
+        gap: 1rem;
+        margin-top: 1rem;
+      }
+      .paypal-button {
+        background: #0070ba;
+        color: white;
+        border: none;
+        padding: 0.8rem 1.5rem;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.3s;
+        margin-top: 1rem;
+      }
+      .paypal-button:hover {
+        background: #005ea6;
+      }
+      .booking-summary {
+        background: white;
+        padding: 2rem;
+        border-radius: 15px;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        margin-bottom: 2rem;
+      }
+      .summary-item {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 1rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid #e9ecef;
+      }
+      .summary-item:last-child {
+        border-bottom: none;
+        font-weight: 600;
+        font-size: 1.2rem;
+        color: #28a745;
+      }
+      .btn-pay {
+        background: #28a745;
+        color: white;
+        padding: 1rem 2rem;
+        border: none;
+        border-radius: 8px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+        width: 100%;
+      }
+      .btn-pay:hover {
+        background: #218838;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(40, 167, 69, 0.3);
+      }
+      .btn-pay:disabled {
+        background: #6c757d;
+        cursor: not-allowed;
+        transform: none;
+        box-shadow: none;
+      }
+      .loading {
+        display: none;
+        text-align: center;
+        padding: 2rem;
+      }
+      .spinner {
+        border: 4px solid #f3f3f3;
+        border-top: 4px solid #28a745;
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        animation: spin 1s linear infinite;
+        margin: 0 auto 1rem;
+      }
+      @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+      
+      /* Payment Success Animation */
+      .payment-success {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.8);
+        z-index: 10000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .success-modal {
+        background: white;
+        padding: 3rem;
+        border-radius: 20px;
+        text-align: center;
+        max-width: 500px;
+        margin: 2rem;
+        animation: slideIn 0.5s ease-out;
+      }
+      @keyframes slideIn {
+        from {
+          opacity: 0;
+          transform: translateY(-50px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .success-icon {
+        width: 80px;
+        height: 80px;
+        background: #28a745;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 2rem;
+        animation: bounce 0.6s ease-out;
+      }
+      @keyframes bounce {
+        0%, 20%, 50%, 80%, 100% {
+          transform: translateY(0);
+        }
+        40% {
+          transform: translateY(-20px);
+        }
+        60% {
+          transform: translateY(-10px);
+        }
+      }
+      .success-icon i {
+        color: white;
+        font-size: 2.5rem;
+      }
+      .success-title {
+        color: #28a745;
+        font-size: 1.8rem;
+        font-weight: bold;
+        margin-bottom: 1rem;
+      }
+      .success-message-text {
+        color: #666;
+        margin-bottom: 2rem;
+        line-height: 1.6;
+      }
+      .transaction-details {
+        background: #f8f9fa;
+        padding: 1.5rem;
+        border-radius: 10px;
+        margin-bottom: 2rem;
+        text-align: left;
+      }
+      .transaction-row {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 0.5rem;
+      }
+      .transaction-row:last-child {
+        margin-bottom: 0;
+        font-weight: bold;
+        color: #28a745;
+      }
+      .btn-close {
+        background: #28a745;
+        color: white;
+        padding: 0.8rem 2rem;
+        border: none;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+      .btn-close:hover {
+        background: #218838;
+        transform: translateY(-2px);
+      }
+      
+      /* Dog Selection Animation */
+      .dog-selection {
+        transition: all 0.3s ease;
+      }
+      .dog-selection:hover {
+        transform: scale(1.05);
+      }
+      .dog-count-display {
+        background: #28a745;
+        color: white;
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        font-weight: bold;
+        margin-left: 1rem;
+        animation: pulse 2s infinite;
+      }
+      @keyframes pulse {
+        0% {
+          box-shadow: 0 0 0 0 rgba(40, 167, 69, 0.7);
+        }
+        70% {
+          box-shadow: 0 0 0 10px rgba(40, 167, 69, 0);
+        }
+        100% {
+          box-shadow: 0 0 0 0 rgba(40, 167, 69, 0);
+        }
+      }
+      .success-message {
+        display: none;
+        background: #d4edda;
+        color: #155724;
+        padding: 1rem;
+        border-radius: 8px;
+        margin-bottom: 1rem;
+        text-align: center;
+      }
+      .error-message {
+        display: none;
+        background: #f8d7da;
+        color: #721c24;
+        padding: 1rem;
+        border-radius: 8px;
+        margin-bottom: 1rem;
+        text-align: center;
+      }
+      @media (max-width: 768px) {
+        .nav-menu {
+          display: none;
+        }
+        .nav-menu.active {
+          display: flex;
+          flex-direction: column;
+          position: absolute;
+          top: 100%;
+          left: 0;
+          right: 0;
+          background: white;
+          box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+          padding: 1rem;
+        }
+        .mobile-menu-toggle {
+          display: block;
+        }
+        .booking-header {
+          flex-direction: column;
+          text-align: center;
+        }
+        .date-time-group {
+          grid-template-columns: 1fr;
+        }
+        .card-inputs {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="header">
+      <div class="header-container">
+        <div class="header-content">
+          <!-- Logo -->
+          <a href="/" class="logo">
+            <i class="fas fa-paw"></i>
+            <span>Sniffspot</span>
+          </a>
+
+          <!-- Desktop Navigation -->
+          <nav class="nav-menu" id="nav-menu">
+            <a href="/" class="nav-link">
+              <i class="fas fa-home"></i>
+              <span>Home</span>
+            </a>
+            <a href="/find-spots" class="nav-link">
+              <i class="fas fa-search"></i>
+              <span>Find Spots</span>
+            </a>
+            <a href="/how-it-works" class="nav-link">
+              <i class="fas fa-info-circle"></i>
+              <span>How it Works</span>
+            </a>
+            <a href="#" class="nav-link">
+              <i class="fas fa-user-plus"></i>
+              <span>Host</span>
+            </a>
+          </nav>
+
+          <!-- Auth Buttons -->
+          <div class="auth-buttons">
+            <a href="/signin" class="btn-signin">
+              <i class="fas fa-sign-in-alt"></i>
+              <span>Sign In</span>
+            </a>
+            <a href="/signup" class="btn-signup">
+              <i class="fas fa-user-plus"></i>
+              <span>Sign Up</span>
+            </a>
+          </div>
+
+          <!-- Mobile Menu Toggle -->
+          <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">
+            <i class="fas fa-bars"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Booking Container -->
+    <div class="booking-container">
+      <!-- Booking Header -->
+      <div class="booking-header">
+        <img src="<%= spot.image %>" alt="<%= spot.name %>" class="spot-image">
+        <div class="spot-info">
+          <h1><%= spot.name %></h1>
+          <p><i class="fas fa-map-marker-alt"></i> <%= spot.location %></p>
+          <div class="spot-features">
+            <% spot.features.forEach(feature => { %>
+              <span class="feature-tag"><%= feature %></span>
+            <% }); %>
+          </div>
+        </div>
+      </div>
+
+      <!-- Success/Error Messages -->
+      <div class="success-message" id="successMessage"></div>
+      <div class="error-message" id="errorMessage"></div>
+
+      <!-- Booking Form -->
+      <div class="booking-form">
+        <h2>Booking Details</h2>
+        <form id="bookingForm">
+          <div class="form-group">
+            <label for="date">Date</label>
+            <input type="date" id="date" class="form-control" required min="<%= new Date().toISOString().split('T')[0] %>">
+          </div>
+          
+          <div class="date-time-group">
+            <div class="form-group">
+              <label for="startTime">Start Time</label>
+              <input type="time" id="startTime" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label for="endTime">End Time</label>
+              <input type="time" id="endTime" class="form-control" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="dogCount">Number of Dogs</label>
+            <div style="display: flex; align-items: center;">
+              <select id="dogCount" class="form-control dog-selection" required>
+                <option value="">Select number of dogs</option>
+                <option value="1">1 Dog</option>
+                <option value="2">2 Dogs</option>
+                <option value="3">3 Dogs</option>
+                <option value="4">4 Dogs</option>
+                <option value="5">5+ Dogs</option>
+              </select>
+              <span class="dog-count-display" id="dogCountDisplay" style="display: none;">
+                <i class="fas fa-dog"></i> <span id="dogCountText"></span>
+              </span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="specialRequests">Special Requests (Optional)</label>
+            <textarea id="specialRequests" class="form-control" rows="3" placeholder="Any special requirements or requests..."></textarea>
+          </div>
+        </form>
+      </div>
+
+      <!-- Payment Methods -->
+      <div class="payment-methods">
+        <h2>Payment Method</h2>
+        
+        <!-- Credit Card -->
+        <div class="payment-method" onclick="selectPayment('card')">
+          <input type="radio" name="paymentMethod" value="card" id="cardPayment">
+          <div class="payment-method-header">
+            <img src="https://cdn-icons-png.flaticon.com/512/179/179249.png" alt="Visa" class="payment-icon">
+            <div>
+              <div class="payment-title">Credit/Debit Card</div>
+              <div class="payment-description">Visa, Mastercard, American Express</div>
+            </div>
+          </div>
+          <div class="card-inputs" id="cardInputs" style="display: none;">
+            <input type="text" placeholder="Card Number" class="form-control" id="cardNumber">
+            <input type="text" placeholder="MM/YY" class="form-control" id="cardExpiry">
+            <input type="text" placeholder="CVV" class="form-control" id="cardCvv">
+          </div>
+        </div>
+
+        <!-- PayPal -->
+        <div class="payment-method" onclick="selectPayment('paypal')">
+          <input type="radio" name="paymentMethod" value="paypal" id="paypalPayment">
+          <div class="payment-method-header">
+            <img src="https://cdn-icons-png.flaticon.com/512/174/174861.png" alt="PayPal" class="payment-icon">
+            <div>
+              <div class="payment-title">PayPal</div>
+              <div class="payment-description">Pay with your PayPal account</div>
+            </div>
+          </div>
+          <button type="button" class="paypal-button" id="paypalButton" style="display: none;">
+            <i class="fab fa-paypal"></i> Pay with PayPal
+          </button>
+        </div>
+      </div>
+
+      <!-- Booking Summary -->
+      <div class="booking-summary">
+        <h2>Booking Summary</h2>
+        <div class="summary-item">
+          <span>Spot:</span>
+          <span><%= spot.name %></span>
+        </div>
+        <div class="summary-item">
+          <span>Date:</span>
+          <span id="summaryDate">-</span>
+        </div>
+        <div class="summary-item">
+          <span>Time:</span>
+          <span id="summaryTime">-</span>
+        </div>
+        <div class="summary-item">
+          <span>Duration:</span>
+          <span id="summaryDuration">-</span>
+        </div>
+        <div class="summary-item">
+          <span>Dogs:</span>
+          <span id="summaryDogs">-</span>
+        </div>
+        <div class="summary-item">
+          <span>Price per hour:</span>
+          <span>$<%= spot.price %></span>
+        </div>
+        <div class="summary-item">
+          <span>Total:</span>
+          <span id="summaryTotal">$0</span>
+        </div>
+      </div>
+
+      <!-- Pay Button -->
+      <button class="btn-pay" id="payButton" onclick="processPayment()">
+        <span id="payButtonText">Pay Now</span>
+        <div class="loading" id="loading">
+          <div class="spinner"></div>
+          <p>Processing payment...</p>
+        </div>
+      </button>
+    </div>
+
+    <!-- Payment Success Modal -->
+    <div class="payment-success" id="paymentSuccess">
+      <div class="success-modal">
+        <div class="success-icon">
+          <i class="fas fa-check"></i>
+        </div>
+        <h2 class="success-title">Payment Successful! 🎉</h2>
+        <p class="success-message-text" id="successMessageText"></p>
+        
+        <div class="transaction-details" id="transactionDetails">
+          <!-- Transaction details will be populated here -->
+        </div>
+        
+        <button class="btn-close" onclick="closeSuccessModal()">
+          <i class="fas fa-home"></i> Go to Home
+        </button>
+      </div>
+    </div>
+
+    <script>
+      let selectedPaymentMethod = null;
+      let totalAmount = 0;
+
+      function toggleMobileMenu() {
+        const navMenu = document.getElementById('nav-menu');
+        navMenu.classList.toggle('active');
+      }
+
+      function selectPayment(method) {
+        // Remove selected class from all payment methods
+        document.querySelectorAll('.payment-method').forEach(pm => {
+          pm.classList.remove('selected');
+        });
+
+        // Add selected class to clicked payment method
+        event.currentTarget.classList.add('selected');
+
+        // Hide all input sections
+        document.getElementById('cardInputs').style.display = 'none';
+        document.getElementById('paypalButton').style.display = 'none';
+
+        // Show relevant inputs
+        if (method === 'card') {
+          document.getElementById('cardInputs').style.display = 'grid';
+        } else if (method === 'paypal') {
+          document.getElementById('paypalButton').style.display = 'block';
+        }
+
+        selectedPaymentMethod = method;
+        updatePayButton();
+      }
+
+      function updateSummary() {
+        const date = document.getElementById('date').value;
+        const startTime = document.getElementById('startTime').value;
+        const endTime = document.getElementById('endTime').value;
+        const dogCount = document.getElementById('dogCount').value;
+
+        if (date && startTime && endTime && dogCount) {
+          // Calculate duration
+          const start = new Date(`2000-01-01T${startTime}`);
+          const end = new Date(`2000-01-01T${endTime}`);
+          const durationHours = (end - start) / (1000 * 60 * 60);
+
+          if (durationHours > 0) {
+            const pricePerHour = <%= spot.price %>;
+            totalAmount = durationHours * pricePerHour;
+
+            document.getElementById('summaryDate').textContent = date;
+            document.getElementById('summaryTime').textContent = `${startTime} - ${endTime}`;
+            document.getElementById('summaryDuration').textContent = `${durationHours.toFixed(1)} hours`;
+            document.getElementById('summaryDogs').textContent = `${dogCount} dog${dogCount > 1 ? 's' : ''}`;
+            document.getElementById('summaryTotal').textContent = `$${totalAmount.toFixed(2)}`;
+          }
+        }
+      }
+
+      function updatePayButton() {
+        const payButton = document.getElementById('payButton');
+        const payButtonText = document.getElementById('payButtonText');
+        
+        if (selectedPaymentMethod && totalAmount > 0) {
+          payButton.disabled = false;
+          payButtonText.textContent = `Pay $${totalAmount.toFixed(2)}`;
+        } else {
+          payButton.disabled = true;
+          payButtonText.textContent = 'Pay Now';
+        }
+      }
+
+      function processPayment() {
+        if (!selectedPaymentMethod) {
+          showError('Please select a payment method');
+          return;
+        }
+
+        if (totalAmount <= 0) {
+          showError('Please fill in all booking details');
+          return;
+        }
+
+        // Show loading
+        const payButton = document.getElementById('payButton');
+        const payButtonText = document.getElementById('payButtonText');
+        const loading = document.getElementById('loading');
+
+        payButton.disabled = true;
+        payButtonText.style.display = 'none';
+        loading.style.display = 'block';
+
+        // Get booking details
+        const date = document.getElementById('date').value;
+        const startTime = document.getElementById('startTime').value;
+        const endTime = document.getElementById('endTime').value;
+        const dogCount = document.getElementById('dogCount').value;
+        const specialRequests = document.getElementById('specialRequests').value;
+
+        // Calculate duration
+        const start = new Date(`2000-01-01T${startTime}`);
+        const end = new Date(`2000-01-01T${endTime}`);
+        const durationHours = (end - start) / (1000 * 60 * 60);
+
+        // Get user data from localStorage
+        const userData = localStorage.getItem('userData');
+        let userId = null;
+        let userEmail = null;
+        
+        if (userData) {
+          const user = JSON.parse(userData);
+          userId = user.id;
+          userEmail = user.email;
+        }
+
+        // Prepare payment data
+        const paymentData = {
+          paymentMethod: selectedPaymentMethod,
+          amount: totalAmount,
+          spotName: '<%= spot.name %>',
+          hours: durationHours,
+          date: date,
+          startTime: startTime,
+          endTime: endTime,
+          dogCount: dogCount,
+          specialRequests: specialRequests,
+          userId: userId,
+          userEmail: userEmail
+        };
+
+        // Send payment request
+        fetch('/process-payment', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(paymentData)
+        })
+        .then(response => response.json())
+        .then(data => {
+          console.log('Payment response:', data);
+          
+          // Hide loading
+          payButton.disabled = false;
+          payButtonText.style.display = 'block';
+          loading.style.display = 'none';
+
+          if (data.success) {
+            console.log('Payment successful, showing success modal...');
+            showPaymentSuccess(data);
+            sendConfirmationEmail(data);
+          } else {
+            console.log('Payment failed:', data.message);
+            showError(data.message);
+          }
+        })
+        .catch(error => {
+          console.error('Error:', error);
+          showError('Payment failed. Please try again.');
+          
+          // Hide loading
+          payButton.disabled = false;
+          payButtonText.style.display = 'block';
+          loading.style.display = 'none';
+        });
+      }
+
+      function showSuccess(message) {
+        const successMessage = document.getElementById('successMessage');
+        successMessage.textContent = message;
+        successMessage.style.display = 'block';
+        document.getElementById('errorMessage').style.display = 'none';
+      }
+
+      function showPaymentSuccess(data) {
+        console.log('showPaymentSuccess called with data:', data);
+        
+        const paymentSuccess = document.getElementById('paymentSuccess');
+        const successMessageText = document.getElementById('successMessageText');
+        const transactionDetails = document.getElementById('transactionDetails');
+        
+        if (!paymentSuccess) {
+          console.error('Payment success modal not found!');
+          return;
+        }
+        
+        // Set success message
+        successMessageText.textContent = data.message;
+        
+        // Populate transaction details
+        const date = document.getElementById('date').value;
+        const startTime = document.getElementById('startTime').value;
+        const endTime = document.getElementById('endTime').value;
+        const dogCount = document.getElementById('dogCount').value;
+        
+        transactionDetails.innerHTML = `
+          <div class="transaction-row">
+            <span>Spot:</span>
+            <span>${data.spotName}</span>
+          </div>
+          <div class="transaction-row">
+            <span>Date:</span>
+            <span>${date}</span>
+          </div>
+          <div class="transaction-row">
+            <span>Time:</span>
+            <span>${startTime} - ${endTime}</span>
+          </div>
+          <div class="transaction-row">
+            <span>Dogs:</span>
+            <span>${dogCount}</span>
+          </div>
+          <div class="transaction-row">
+            <span>Transaction ID:</span>
+            <span>${data.transactionId}</span>
+          </div>
+          <div class="transaction-row">
+            <span>Total Amount:</span>
+            <span>$${data.amount.toFixed(2)}</span>
+          </div>
+        `;
+        
+        // Show success modal with animation
+        console.log('Showing payment success modal...');
+        paymentSuccess.style.display = 'flex';
+        
+        // Add celebration animation
+        setTimeout(() => {
+          const successIcon = document.querySelector('.success-icon');
+          if (successIcon) {
+            successIcon.style.animation = 'bounce 0.6s ease-out';
+          }
+        }, 100);
+        
+        // Hide any error messages
+        const errorMessage = document.getElementById('errorMessage');
+        if (errorMessage) {
+          errorMessage.style.display = 'none';
+        }
+      }
+
+      function closeSuccessModal() {
+        const paymentSuccess = document.getElementById('paymentSuccess');
+        paymentSuccess.style.display = 'none';
+        window.location.href = '/?success=booking';
+      }
+
+      function sendConfirmationEmail(data) {
+        // Simulate email sending
+        console.log('Sending confirmation email...');
+        
+        // In a real app, this would make an API call to send email
+        const emailData = {
+          to: 'user@example.com', // This would be the logged-in user's email
+          subject: `Booking Confirmation - ${data.spotName}`,
+          body: `
+            Dear User,
+            
+            Your booking has been confirmed!
+            
+            Spot: ${data.spotName}
+            Date: ${document.getElementById('date').value}
+            Time: ${document.getElementById('startTime').value} - ${document.getElementById('endTime').value}
+            Dogs: ${document.getElementById('dogCount').value}
+            Amount: $${data.amount.toFixed(2)}
+            Transaction ID: ${data.transactionId}
+            
+            Thank you for choosing Sniffspot!
+            
+            Best regards,
+            The Sniffspot Team
+          `
+        };
+        
+        // Simulate email API call
+        setTimeout(() => {
+          console.log('Confirmation email sent successfully!');
+          // In a real app, you would make an actual API call here
+        }, 1000);
+      }
+
+      function showError(message) {
+        const errorMessage = document.getElementById('errorMessage');
+        errorMessage.textContent = message;
+        errorMessage.style.display = 'block';
+        document.getElementById('successMessage').style.display = 'none';
+      }
+
+      // Initialize payment success modal
+      function initializePaymentModal() {
+        const paymentSuccess = document.getElementById('paymentSuccess');
+        if (paymentSuccess) {
+          paymentSuccess.style.display = 'none';
+          console.log('Payment success modal initialized and hidden');
+        }
+      }
+
+      // Add event listeners
+      document.addEventListener('DOMContentLoaded', function() {
+        // Initialize modal state
+        initializePaymentModal();
+        // Update summary when form fields change
+        const formFields = ['date', 'startTime', 'endTime', 'dogCount'];
+        formFields.forEach(fieldId => {
+          document.getElementById(fieldId).addEventListener('change', updateSummary);
+        });
+
+        // Add dog count animation
+        document.getElementById('dogCount').addEventListener('change', function() {
+          const dogCount = this.value;
+          const dogCountDisplay = document.getElementById('dogCountDisplay');
+          const dogCountText = document.getElementById('dogCountText');
+          
+          if (dogCount) {
+            dogCountText.textContent = dogCount;
+            dogCountDisplay.style.display = 'inline-block';
+            
+            // Add celebration animation
+            dogCountDisplay.style.animation = 'pulse 0.6s ease-out';
+            setTimeout(() => {
+              dogCountDisplay.style.animation = 'pulse 2s infinite';
+            }, 600);
+          } else {
+            dogCountDisplay.style.display = 'none';
+          }
+        });
+
+        // Set default times
+        const now = new Date();
+        const startTime = new Date(now.getTime() + 60 * 60 * 1000); // 1 hour from now
+        const endTime = new Date(startTime.getTime() + 60 * 60 * 1000); // 2 hours from now
+
+        document.getElementById('startTime').value = startTime.toTimeString().slice(0, 5);
+        document.getElementById('endTime').value = endTime.toTimeString().slice(0, 5);
+
+        // Set default date to tomorrow
+        const tomorrow = new Date();
+        tomorrow.setDate(tomorrow.getDate() + 1);
+        document.getElementById('date').value = tomorrow.toISOString().split('T')[0];
+
+        // Initial summary update
+        updateSummary();
+      });
+    </script>
+  </body>
+</html> 

@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sniffspot Inspired Dog Park Booking</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/purecss@3.0.0/build/pure-min.css" integrity="sha384-X38yfunGUhNzHpBaEBsWLO+A0HDYOQi8ufWDkZ0k9e0eXz/tH3II7uKZ9msv++Ls" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/purecss@3.0.0/build/grids-responsive-min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        line-height: 1.6;
+        color: #333;
+        background-color: #f8f9fa;
+      }
+      .header {
+        background: white;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        padding: 0;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+      }
+      .header-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 2rem;
+      }
+      .header-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem 0;
+      }
+      .logo {
+        color: #28a745;
+        font-size: 1.8rem;
+        font-weight: bold;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      .nav-menu {
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      .nav-link {
+        color: #666;
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.3s;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.5rem 0;
+      }
+      .nav-link:hover {
+        color: #28a745;
+      }
+      .auth-buttons {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-left: 2rem;
+      }
+      .btn-signin {
+        color: #28a745;
+        text-decoration: none;
+        font-weight: 600;
+        transition: color 0.3s;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.5rem 0;
+      }
+      .btn-signin:hover {
+        color: #218838;
+      }
+      .btn-signup {
+        background: #28a745;
+        color: white;
+        padding: 0.6rem 1.5rem;
+        border-radius: 6px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      .btn-signup:hover {
+        background: #218838;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(40, 167, 69, 0.2);
+      }
+      .user-menu {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+      .user-avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: #28a745;
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        font-size: 1.2rem;
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+      .user-avatar:hover {
+        transform: scale(1.1);
+        box-shadow: 0 4px 8px rgba(40, 167, 69, 0.3);
+      }
+      .dropdown {
+        position: relative;
+        display: inline-block;
+      }
+      .dropdown-content {
+        display: none;
+        position: absolute;
+        right: 0;
+        background-color: white;
+        min-width: 160px;
+        box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+        border-radius: 10px;
+        z-index: 1;
+        margin-top: 0.5rem;
+      }
+      .dropdown-content a {
+        color: #333;
+        padding: 12px 16px;
+        text-decoration: none;
+        display: block;
+        transition: background 0.3s;
+      }
+      .dropdown-content a:hover {
+        background-color: #f8f9fa;
+        color: #28a745;
+      }
+      .dropdown:hover .dropdown-content {
+        display: block;
+      }
+      .mobile-menu-toggle {
+        display: none;
+        background: none;
+        border: none;
+        font-size: 1.5rem;
+        color: #666;
+        cursor: pointer;
+        padding: 0.5rem;
+      }
+      .mobile-menu-toggle:hover {
+        color: #28a745;
+      }
+      .user-menu {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+      .user-avatar {
+        width: 35px;
+        height: 35px;
+        border-radius: 50%;
+        background: #28a745;
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+      }
+      .dropdown {
+        position: relative;
+        display: inline-block;
+      }
+      .dropdown-content {
+        display: none;
+        position: absolute;
+        right: 0;
+        background-color: white;
+        min-width: 160px;
+        box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+        border-radius: 10px;
+        z-index: 1;
+        margin-top: 0.5rem;
+      }
+      .dropdown-content a {
+        color: #333;
+        padding: 12px 16px;
+        text-decoration: none;
+        display: block;
+        transition: background 0.3s;
+      }
+      .dropdown-content a:hover {
+        background-color: #f8f9fa;
+        color: #28a745;
+      }
+      .dropdown:hover .dropdown-content {
+        display: block;
+      }
+      .hero {
+        background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+        padding: 4rem 0;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+      .hero::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="%23ffffff" opacity="0.1"/><circle cx="75" cy="75" r="1" fill="%23ffffff" opacity="0.1"/><circle cx="50" cy="10" r="0.5" fill="%23ffffff" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+        pointer-events: none;
+      }
+      .hero h1 {
+        font-size: 3rem;
+        font-weight: 900;
+        margin-bottom: 1rem;
+        color: #155724;
+        position: relative;
+        z-index: 1;
+      }
+      .hero p {
+        font-size: 1.2rem;
+        margin-bottom: 2rem;
+        color: #155724;
+        position: relative;
+        z-index: 1;
+      }
+      .search-box {
+        background: white;
+        padding: 2rem;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        margin: 2rem 0;
+        position: relative;
+        z-index: 1;
+      }
+      .search-input {
+        width: 100%;
+        padding: 1rem;
+        border: 2px solid #e9ecef;
+        border-radius: 8px;
+        font-size: 1.1rem;
+        margin-bottom: 1rem;
+      }
+      .search-input:focus {
+        outline: none;
+        border-color: #28a745;
+      }
+      .btn-primary {
+        background: #28a745;
+        color: white;
+        padding: 0.8rem 2rem;
+        border-radius: 5px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s;
+        border: none;
+        cursor: pointer;
+      }
+      .btn-primary:hover {
+        background: #218838;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(40, 167, 69, 0.3);
+      }
+      .btn-secondary {
+        background: white;
+        color: #28a745;
+        padding: 0.8rem 2rem;
+        border-radius: 5px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s;
+        border: 2px solid #28a745;
+      }
+      .btn-secondary:hover {
+        background: #28a745;
+        color: white;
+        transform: translateY(-2px);
+      }
+      .features {
+        padding: 4rem 0;
+        background: white;
+      }
+      .feature-card {
+        background: white;
+        padding: 2rem;
+        border-radius: 15px;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        text-align: center;
+        margin-bottom: 2rem;
+        transition: transform 0.3s, box-shadow 0.3s;
+        border: 1px solid #e9ecef;
+      }
+      .feature-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+      }
+      .feature-img {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin-bottom: 1rem;
+        border: 3px solid #28a745;
+      }
+      .stats {
+        background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+        color: white;
+        padding: 4rem 0;
+      }
+      .stat-item {
+        text-align: center;
+        margin-bottom: 2rem;
+      }
+      .stat-number {
+        font-size: 3rem;
+        font-weight: 900;
+        display: block;
+        margin-bottom: 0.5rem;
+      }
+      .stat-label {
+        font-size: 1.1rem;
+        opacity: 0.9;
+      }
+      .testimonials {
+        padding: 4rem 0;
+        background: #f8f9fa;
+      }
+      .testimonial-card {
+        background: white;
+        padding: 2rem;
+        border-radius: 15px;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        margin-bottom: 2rem;
+        position: relative;
+      }
+      .testimonial-card::before {
+        content: '"';
+        font-size: 4rem;
+        color: #28a745;
+        position: absolute;
+        top: -10px;
+        left: 20px;
+        font-family: serif;
+      }
+      .testimonial-avatar {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin-right: 1rem;
+      }
+      .pricing {
+        padding: 4rem 0;
+        background: white;
+      }
+      .pricing-card {
+        background: white;
+        padding: 2rem;
+        border-radius: 15px;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        text-align: center;
+        margin-bottom: 2rem;
+        border: 2px solid #e9ecef;
+        transition: transform 0.3s, border-color 0.3s;
+      }
+      .pricing-card:hover {
+        transform: translateY(-5px);
+        border-color: #28a745;
+      }
+      .pricing-card.featured {
+        border-color: #28a745;
+        transform: scale(1.05);
+      }
+      .price {
+        font-size: 2.5rem;
+        font-weight: 900;
+        color: #28a745;
+        margin: 1rem 0;
+      }
+      .cta {
+        background: #28a745;
+        color: white;
+        padding: 3rem 0;
+        text-align: center;
+      }
+      .footer {
+        background: #2c3e50;
+        color: white;
+        padding: 3rem 0 2rem;
+      }
+      .footer h3 {
+        color: #28a745;
+        margin-bottom: 1rem;
+      }
+      .footer a {
+        color: #bdc3c7;
+        text-decoration: none;
+        display: block;
+        margin-bottom: 0.5rem;
+        transition: color 0.3s;
+      }
+      .footer a:hover {
+        color: #28a745;
+      }
+      .hero-img {
+        max-width: 100%;
+        border-radius: 15px;
+        box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+        margin-top: 2rem;
+        transition: transform 0.3s;
+      }
+      .hero-img:hover {
+        transform: scale(1.05);
+      }
+      .icon {
+        font-size: 2rem;
+        color: #28a745;
+        margin-bottom: 1rem;
+      }
+      .floating {
+        animation: float 3s ease-in-out infinite;
+      }
+      @keyframes float {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-10px); }
+      }
+      .success-banner {
+        background: #d4edda;
+        color: #155724;
+        padding: 1rem;
+        text-align: center;
+        border: 1px solid #c3e6cb;
+        margin-bottom: 0;
+      }
+      
+      /* Mobile Responsive */
+      @media (max-width: 768px) {
+        .header-content {
+          flex-wrap: wrap;
+        }
+        .nav-menu {
+          display: none;
+          width: 100%;
+          flex-direction: column;
+          gap: 0;
+          margin-top: 1rem;
+          border-top: 1px solid #e9ecef;
+          padding-top: 1rem;
+        }
+        .nav-menu.active {
+          display: flex;
+        }
+        .nav-link {
+          padding: 0.75rem 0;
+          border-bottom: 1px solid #f8f9fa;
+        }
+        .auth-buttons {
+          margin-left: 0;
+          margin-top: 1rem;
+          width: 100%;
+          justify-content: center;
+        }
+        .mobile-menu-toggle {
+          display: block;
+        }
+        .hero h1 {
+          font-size: 2rem;
+        }
+        .hero p {
+          font-size: 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Success Banner -->
+    <% if (typeof success !== 'undefined' && success === 'signin') { %>
+      <div class="success-banner">
+        <i class="fas fa-check-circle"></i> Welcome back! You've successfully signed in.
+      </div>
+    <% } %>
+
+    <!-- Header -->
+    <header class="header">
+      <div class="header-container">
+        <div class="header-content">
+          <!-- Logo -->
+          <a href="/" class="logo">
+            <i class="fas fa-paw"></i>
+            <span>Sniffspot</span>
+          </a>
+
+          <!-- Desktop Navigation -->
+          <nav class="nav-menu" id="nav-menu">
+            <a href="/" class="nav-link">
+              <i class="fas fa-home"></i>
+              <span>Home</span>
+            </a>
+            <a href="/find-spots" class="nav-link">
+              <i class="fas fa-search"></i>
+              <span>Find Spots</span>
+            </a>
+            <a href="/how-it-works" class="nav-link">
+              <i class="fas fa-info-circle"></i>
+              <span>How it Works</span>
+            </a>
+            <a href="#" class="nav-link">
+              <i class="fas fa-user-plus"></i>
+              <span>Host</span>
+            </a>
+          </nav>
+
+          <!-- Auth Buttons / User Profile -->
+          <div class="auth-buttons" id="authButtons">
+            <a href="/signin" class="btn-signin" id="signInBtn">
+              <i class="fas fa-sign-in-alt"></i>
+              <span>Sign In</span>
+            </a>
+            <a href="/signup" class="btn-signup" id="signUpBtn">
+              <i class="fas fa-user-plus"></i>
+              <span>Sign Up</span>
+            </a>
+          </div>
+          
+          <!-- User Profile (hidden by default) -->
+          <div class="user-menu" id="userMenu" style="display: none;">
+            <div class="dropdown">
+              <div class="user-avatar" id="userAvatar">
+                <span id="userInitial">U</span>
+              </div>
+              <div class="dropdown-content">
+                <a href="/dashboard" id="dashboardLink">
+                  <i class="fas fa-user"></i> Profile
+                </a>
+                <a href="/find-spots">
+                  <i class="fas fa-search"></i> Find Spots
+                </a>
+                <a href="/">
+                  <i class="fas fa-home"></i> Home
+                </a>
+                <a href="#" onclick="signOut()">
+                  <i class="fas fa-sign-out-alt"></i> Sign Out
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mobile Menu Toggle -->
+          <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">
+            <i class="fas fa-bars"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="pure-g">
+        <div class="pure-u-1 pure-u-md-1-2">
+          <h1>Find & Book Private Dog Parks Near You</h1>
+          <p>Discover safe, private spaces for your dog to play off-leash. Browse unique parks, read real reviews, and book instantly with confidence.</p>
+          <a href="/find-spots" class="btn-primary"><i class="fas fa-search"></i> Start Exploring</a>
+        </div>
+        <div class="pure-u-1 pure-u-md-1-2">
+          <img src="https://images.unsplash.com/photo-1518717758536-85ae29035b6d?auto=format&fit=crop&w=600&q=80" alt="Dog Park" class="hero-img floating">
+        </div>
+      </div>
+      
+      <!-- Search Box -->
+      <div class="pure-g">
+        <div class="pure-u-1 pure-u-md-2-3" style="margin: 0 auto;">
+          <div class="search-box">
+            <h3 style="margin-bottom: 1rem; color: #155724;"><i class="fas fa-map-marker-alt"></i> Find a spot near you</h3>
+            <input type="text" class="search-input" placeholder="Enter your city or zip code...">
+            <button class="btn-primary" style="width: 100%;" onclick="window.location.href='/find-spots'"><i class="fas fa-search"></i> Search Available Spots</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section class="stats">
+      <div class="pure-g">
+        <div class="pure-u-1 pure-u-md-1-4">
+          <div class="stat-item">
+            <span class="stat-number">10,000+</span>
+            <span class="stat-label">Happy Dogs</span>
+          </div>
+        </div>
+        <div class="pure-u-1 pure-u-md-1-4">
+          <div class="stat-item">
+            <span class="stat-number">500+</span>
+            <span class="stat-label">Private Parks</span>
+          </div>
+        </div>
+        <div class="pure-u-1 pure-u-md-1-4">
+          <div class="stat-item">
+            <span class="stat-number">50+</span>
+            <span class="stat-label">Cities</span>
+          </div>
+        </div>
+        <div class="pure-u-1 pure-u-md-1-4">
+          <div class="stat-item">
+            <span class="stat-number">4.9★</span>
+            <span class="stat-label">Average Rating</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+      <div class="pure-g">
+        <div class="pure-u-1">
+          <h2 style="text-align: center; font-size: 2.5rem; margin-bottom: 3rem;">Why Choose Sniffspot?</h2>
+        </div>
+        <div class="pure-u-1 pure-u-md-1-3">
+          <div class="feature-card">
+            <i class="fas fa-shield-alt icon"></i>
+            <img src="https://images.unsplash.com/photo-1507146426996-ef05306b995a?auto=format&fit=crop&w=200&q=80" alt="Safe" class="feature-img">
+            <h3>Safe & Private</h3>
+            <p>Fully fenced, private parks for stress-free playtime.</p>
+          </div>
+        </div>
+        <div class="pure-u-1 pure-u-md-1-3">
+          <div class="feature-card">
+            <i class="fas fa-star icon"></i>
+            <img src="https://images.unsplash.com/photo-1518715308788-3005759c41c8?auto=format&fit=crop&w=200&q=80" alt="Unique" class="feature-img">
+            <h3>Unique Locations</h3>
+            <p>Hidden gems and local favorites you won't find anywhere else.</p>
+          </div>
+        </div>
+        <div class="pure-u-1 pure-u-md-1-3">
+          <div class="feature-card">
+            <i class="fas fa-clock icon"></i>
+            <img src="https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=200&q=80" alt="Easy Booking" class="feature-img">
+            <h3>Easy Booking</h3>
+            <p>Book online in seconds. Flexible times, instant confirmation.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+      <div class="pure-g">
+        <div class="pure-u-1">
+          <h2 style="text-align: center; font-size: 2.5rem; margin-bottom: 3rem;">What Dog Parents Say</h2>
+        </div>
+        <div class="pure-u-1 pure-u-md-1-3">
+          <div class="testimonial-card">
+            <p style="margin-bottom: 1rem; font-style: italic;">"My dog absolutely loves the private park we found! It's so much better than crowded public parks."</p>
+            <div style="display: flex; align-items: center;">
+              <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?auto=format&fit=crop&w=100&q=80" alt="Sarah" class="testimonial-avatar">
+              <div>
+                <strong>Sarah Johnson</strong><br>
+                <small>Dog Parent</small>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="pure-u-1 pure-u-md-1-3">
+          <div class="testimonial-card">
+            <p style="margin-bottom: 1rem; font-style: italic;">"The booking process was so easy, and the park was exactly as described. Highly recommend!"</p>
+            <div style="display: flex; align-items: center;">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=100&q=80" alt="Mike" class="testimonial-avatar">
+              <div>
+                <strong>Mike Chen</strong><br>
+                <small>Dog Parent</small>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="pure-u-1 pure-u-md-1-3">
+          <div class="testimonial-card">
+            <p style="margin-bottom: 1rem; font-style: italic;">"Finally, a safe place where my reactive dog can run free without worrying about other dogs."</p>
+            <div style="display: flex; align-items: center;">
+              <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=100&q=80" alt="Emma" class="testimonial-avatar">
+              <div>
+                <strong>Emma Davis</strong><br>
+                <small>Dog Parent</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing">
+      <div class="pure-g">
+        <div class="pure-u-1">
+          <h2 style="text-align: center; font-size: 2.5rem; margin-bottom: 3rem;">Simple Pricing</h2>
+        </div>
+        <div class="pure-u-1 pure-u-md-1-3">
+          <div class="pricing-card">
+            <h3>Basic</h3>
+            <div class="price">$15<span style="font-size: 1rem;">/hour</span></div>
+            <ul style="list-style: none; padding: 0; margin: 2rem 0;">
+              <li style="margin-bottom: 0.5rem;"><i class="fas fa-check" style="color: #28a745; margin-right: 0.5rem;"></i> Private fenced area</li>
+              <li style="margin-bottom: 0.5rem;"><i class="fas fa-check" style="color: #28a745; margin-right: 0.5rem;"></i> Water provided</li>
+              <li style="margin-bottom: 0.5rem;"><i class="fas fa-check" style="color: #28a745; margin-right: 0.5rem;"></i> Basic amenities</li>
+            </ul>
+            <a href="#" class="btn-secondary">Book Now</a>
+          </div>
+        </div>
+        <div class="pure-u-1 pure-u-md-1-3">
+          <div class="pricing-card featured">
+            <h3>Premium</h3>
+            <div class="price">$25<span style="font-size: 1rem;">/hour</span></div>
+            <ul style="list-style: none; padding: 0; margin: 2rem 0;">
+              <li style="margin-bottom: 0.5rem;"><i class="fas fa-check" style="color: #28a745; margin-right: 0.5rem;"></i> Everything in Basic</li>
+              <li style="margin-bottom: 0.5rem;"><i class="fas fa-check" style="color: #28a745; margin-right: 0.5rem;"></i> Agility equipment</li>
+              <li style="margin-bottom: 0.5rem;"><i class="fas fa-check" style="color: #28a745; margin-right: 0.5rem;"></i> Shade & seating</li>
+              <li style="margin-bottom: 0.5rem;"><i class="fas fa-check" style="color: #28a745; margin-right: 0.5rem;"></i> Toys included</li>
+            </ul>
+            <a href="#" class="btn-primary">Book Now</a>
+          </div>
+        </div>
+        <div class="pure-u-1 pure-u-md-1-3">
+          <div class="pricing-card">
+            <h3>Luxury</h3>
+            <div class="price">$40<span style="font-size: 1rem;">/hour</span></div>
+            <ul style="list-style: none; padding: 0; margin: 2rem 0;">
+              <li style="margin-bottom: 0.5rem;"><i class="fas fa-check" style="color: #28a745; margin-right: 0.5rem;"></i> Everything in Premium</li>
+              <li style="margin-bottom: 0.5rem;"><i class="fas fa-check" style="color: #28a745; margin-right: 0.5rem;"></i> Swimming pool</li>
+              <li style="margin-bottom: 0.5rem;"><i class="fas fa-check" style="color: #28a745; margin-right: 0.5rem;"></i> Professional photos</li>
+              <li style="margin-bottom: 0.5rem;"><i class="fas fa-check" style="color: #28a745; margin-right: 0.5rem;"></i> Concierge service</li>
+            </ul>
+            <a href="#" class="btn-secondary">Book Now</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="cta">
+      <div class="pure-g">
+        <div class="pure-u-1">
+          <h2 style="font-size: 2.5rem; margin-bottom: 2rem;">Ready to Let Your Dog Run Free?</h2>
+          <p style="font-size: 1.2rem; margin-bottom: 2rem; opacity: 0.9;">Join thousands of happy dogs and owners enjoying private parks every day.</p>
+          <a href="#" class="btn-secondary"><i class="fas fa-rocket"></i> Find a Spot Near You</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="pure-g">
+        <div class="pure-u-1 pure-u-md-1-4">
+          <h3><i class="fas fa-paw"></i> Sniffspot</h3>
+          <p>Connecting dogs with safe, private spaces to play and explore.</p>
+        </div>
+        <div class="pure-u-1 pure-u-md-1-4">
+          <h3>For Dog Parents</h3>
+          <a href="/find-spots"><i class="fas fa-search"></i> Find Spots</a>
+          <a href="#"><i class="fas fa-info-circle"></i> How it Works</a>
+          <a href="#"><i class="fas fa-question-circle"></i> FAQ</a>
+          <a href="#"><i class="fas fa-phone"></i> Contact Us</a>
+        </div>
+        <div class="pure-u-1 pure-u-md-1-4">
+          <h3>For Hosts</h3>
+          <a href="#"><i class="fas fa-user-plus"></i> Become a Host</a>
+          <a href="#"><i class="fas fa-tools"></i> Host Resources</a>
+          <a href="#"><i class="fas fa-chart-line"></i> Earnings</a>
+          <a href="#"><i class="fas fa-shield-alt"></i> Safety</a>
+        </div>
+        <div class="pure-u-1 pure-u-md-1-4">
+          <h3>Company</h3>
+          <a href="#"><i class="fas fa-info"></i> About Us</a>
+          <a href="#"><i class="fas fa-newspaper"></i> Blog</a>
+          <a href="#"><i class="fas fa-briefcase"></i> Careers</a>
+          <a href="#"><i class="fas fa-envelope"></i> Press</a>
+        </div>
+      </div>
+      <div class="pure-g" style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid #34495e;">
+        <div class="pure-u-1" style="text-align: center;">
+          &copy; <%= new Date().getFullYear() %> Sniffspot Inspired. All rights reserved.
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      function toggleMobileMenu() {
+        const navMenu = document.getElementById('nav-menu');
+        navMenu.classList.toggle('active');
+      }
+
+      // Check if user is logged in
+      function checkLoginStatus() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const success = urlParams.get('success');
+        const userId = urlParams.get('user');
+        const userName = urlParams.get('name');
+        
+        if (success === 'signin' && userId && userName) {
+          // User just logged in, show profile
+          const user = {
+            id: userId,
+            firstName: decodeURIComponent(userName)
+          };
+          showUserProfile(user);
+          
+          // Clear URL parameters
+          window.history.replaceState({}, document.title, window.location.pathname);
+        } else {
+          // Check if we have user data in localStorage (for demo purposes)
+          const userData = localStorage.getItem('userData');
+          if (userData) {
+            const user = JSON.parse(userData);
+            showUserProfile(user);
+          }
+        }
+      }
+
+      function showUserProfile(user = null) {
+        const authButtons = document.getElementById('authButtons');
+        const userMenu = document.getElementById('userMenu');
+        const userInitial = document.getElementById('userInitial');
+        const dashboardLink = document.getElementById('dashboardLink');
+
+        if (user) {
+          // Set user initial
+          userInitial.textContent = user.firstName.charAt(0).toUpperCase();
+          
+          // Update dashboard link with user data
+          dashboardLink.href = `/dashboard?user=${user.id}&name=${encodeURIComponent(user.firstName)}`;
+          
+          // Store user data
+          localStorage.setItem('userData', JSON.stringify(user));
+        } else {
+          // Get user data from localStorage
+          const storedUser = localStorage.getItem('userData');
+          if (storedUser) {
+            const userData = JSON.parse(storedUser);
+            userInitial.textContent = userData.firstName.charAt(0).toUpperCase();
+            dashboardLink.href = `/dashboard?user=${userData.id}&name=${encodeURIComponent(userData.firstName)}`;
+          }
+        }
+
+        // Hide auth buttons and show user profile
+        authButtons.style.display = 'none';
+        userMenu.style.display = 'flex';
+      }
+
+      function signOut() {
+        // Clear user data
+        localStorage.removeItem('userData');
+        
+        // Show auth buttons and hide user profile
+        const authButtons = document.getElementById('authButtons');
+        const userMenu = document.getElementById('userMenu');
+        
+        authButtons.style.display = 'flex';
+        userMenu.style.display = 'none';
+        
+        // Redirect to home page
+        window.location.href = '/';
+      }
+
+      // Check login status when page loads
+      document.addEventListener('DOMContentLoaded', function() {
+        checkLoginStatus();
+      });
+    </script>
+  </body>
+</html> 
